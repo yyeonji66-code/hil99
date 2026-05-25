@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<!-- saved from url=(0022)http://127.0.0.1:5500/ -->
+<html lang="ko"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>AI와 Human in the Loop — 탐구 프로젝트</title>
+    <link rel="stylesheet" href="./AI와 Human in the Loop — 탐구 프로젝트_files/style.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <h1>AI는 완벽한가?</h1>
+        <p class="subtitle">AI가 만든 정보와 인간의 검증 과정이 정보 신뢰성에 어떤 영향을 미치는지 직접 실험해보세요.</p>
+      </div>
+    </header>
+
+    <main class="container main-grid">
+      <!-- 설명 카드 -->
+      <section class="card intro">
+        <h2>문제 배경</h2>
+        <p>AI 생성 콘텐츠(딥페이크, 가짜뉴스 등)는 빠르게 증가하고 있습니다. AI는 높은 정확도를 보이기도 하지만, 때로는 잘못된 정보를 자신감 있게 제시합니다. 인간의 검증은 이런 오류를 줄이는 중요한 단계입니다.</p>
+      </section>
+
+      <!-- AI vs 실제 비교 -->
+      <section class="card" id="compare-card">
+        <h2>AI vs 실제 비교</h2>
+        <p class="muted">아래의 두 항목 중 어떤 것이 실제(사람/진짜 자료)인지 맞춰보세요.</p>
+
+        <div class="compare-row">
+          <div class="compare-item" id="itemA">
+            <div class="media" id="mediaA"><img src="./AI와 Human in the Loop — 탐구 프로젝트_files/real1.svg" alt="media"></div>
+            <div class="controls">
+              <button class="choose" data-target="A" data-choice="real">진짜라고 생각함</button>
+              <button class="choose" data-target="A" data-choice="ai">AI라고 생각함</button>
+            </div>
+            <div class="explain" id="explainA"></div>
+          </div>
+
+          <div class="compare-item" id="itemB">
+            <div class="media" id="mediaB"><img src="./AI와 Human in the Loop — 탐구 프로젝트_files/ai1.svg" alt="media"></div>
+            <div class="controls">
+              <button class="choose" data-target="B" data-choice="real">진짜라고 생각함</button>
+              <button class="choose" data-target="B" data-choice="ai">AI라고 생각함</button>
+            </div>
+            <div class="explain" id="explainB"></div>
+          </div>
+        </div>
+
+        <div class="compare-actions">
+          <button id="revealCompare">정답 공개 및 해설</button>
+          <button id="nextCompare">다음 문제(샘플 변경)</button>
+        </div>
+      </section>
+
+      <!-- Human in the Loop 체험 -->
+      <section class="card" id="hitl-card">
+        <h2>Human in the Loop 체험</h2>
+        <ol>
+          <li><strong>AI 예측:</strong> AI가 먼저 판단한 결과가 보입니다.</li>
+          <li><strong>사용자 재판단:</strong> 사용자가 AI의 판단을 보고 다시 판단합니다.</li>
+          <li><strong>인간 검증:</strong> 최종 검증을 적용한 결과와 신뢰도 변화를 확인합니다.</li>
+        </ol>
+
+        <div class="hitl-flow">
+          <div class="hitl-stage">
+            <h3>1) AI 판단</h3>
+            <div class="ai-decision" id="aiDecision">AI: 항목 A는 REAL 입니다.</div>
+            <label><input type="checkbox" id="forceWrong">(연습용) AI가 일부러 틀리게 설정</label>
+          </div>
+
+          <div class="hitl-stage">
+            <h3>2) 사용자 재판단</h3>
+            <div class="user-decision">
+              <button id="userReal">사용자: 진짜</button>
+              <button id="userAi">사용자: AI</button>
+            </div>
+          </div>
+
+          <div class="hitl-stage">
+            <h3>3) 인간 검증 (결과)</h3>
+            <div class="final-result" id="finalResult">-</div>
+            <div class="trust-visual">
+              <div>AI 신뢰도: <span id="trustAi">40%</span></div>
+              <div>인간 검증 후 신뢰도: <span id="trustHuman">80%</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 체크리스트 및 안내 -->
+      <section class="card" id="checklist-card">
+        <h2>AI 판별 방법 체크리스트</h2>
+        <ul class="checklist">
+          <li><label><input type="checkbox"> 출처 확인 (공식 사이트, 신뢰된 기관)</label></li>
+          <li><label><input type="checkbox"> 날짜/시간/메타데이터 확인</label></li>
+          <li><label><input type="checkbox"> 이미지 편집 흔적(눈, 이목구비 이상) 확인</label></li>
+          <li><label><input type="checkbox"> 문장 스타일/일관성(비논리적 정보) 검토</label></li>
+          <li><label><input type="checkbox"> 교차검증(다른 출처에서 동일 정보 확인)</label></li>
+        </ul>
+      </section>
+
+      <!-- 실제 사례 -->
+      <section class="card" id="cases-card">
+        <h2>실제 사례</h2>
+        <div class="case">
+          <h4>딥페이크 사례</h4>
+          <p>유명인의 얼굴을 합성해 가짜 발언 영상을 만든 사례. 영상의 작은 불연속성이나 음성-입 모양 불일치가 힌트일 수 있습니다.</p>
+        </div>
+        <div class="case">
+          <h4>가짜 뉴스 사례</h4>
+          <p>잘못된 출처와 조작된 스틸 이미지로 사건을 왜곡한 사례. 원본 출처 확인이 중요합니다.</p>
+        </div>
+      </section>
+
+      <!-- 결론 -->
+      <section class="card conclusion">
+        <h2>결론</h2>
+        <p>AI는 강력한 도구지만, 인간의 검증 없이 완전한 신뢰를 주기 어렵습니다. Human in the Loop는 오류를 줄이고 신뢰도를 높이는 핵심 과정입니다.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">고등학생 탐구 프로젝트 — AI와 Human in the Loop</div>
+    </footer>
+
+    <script src="./AI와 Human in the Loop — 탐구 프로젝트_files/script.js.다운로드"></script>
+  <!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+
+</body></html>
